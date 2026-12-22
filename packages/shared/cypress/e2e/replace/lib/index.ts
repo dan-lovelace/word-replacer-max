@@ -14,7 +14,7 @@ export function searchAndReplace(
   query: string,
   queryPatterns: QueryPattern[],
   replacement: string,
-  options: ReplaceTextOptions
+  options?: ReplaceTextOptions,
 ) {
   const results = findText(element, query, queryPatterns);
 
@@ -26,6 +26,6 @@ export function searchAndReplace(
       replacement,
       useGlobalReplacementStyle: DEFAULT_USE_GLOBAL_REPLACEMENT_STYLE,
     },
-    options
+    options,
   );
 }

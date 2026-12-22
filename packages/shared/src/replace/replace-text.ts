@@ -107,16 +107,14 @@ export function replaceText(
             getRegexFlags(queryPatterns)
           );
 
-          replaced = elementContents
-            .replace(searchValue, () =>
-              getReplacementHTML(
-                element,
-                query,
-                matcher,
-                options.replacementStyle
-              )
+          replaced = elementContents.replace(searchValue, () =>
+            getReplacementHTML(
+              element,
+              query,
+              matcher,
+              options.replacementStyle
             )
-            .replace(/\s\s+/g, "");
+          );
           break;
         }
       }

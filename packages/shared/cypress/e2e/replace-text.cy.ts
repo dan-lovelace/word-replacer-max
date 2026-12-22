@@ -355,9 +355,57 @@ describe("replaceText", () => {
         cy.wrap(target).should("have.text", "Lorem ipsum dolor");
       });
     });
+
+    it("preserves consecutive spaces", () => {
+      cy.visitMock({
+        targetContents: "Lorem.  Ipsum dolor.  Sit amet.",
+      });
+
+      s.target().then(($element) => {
+        const target = $element.get(0);
+
+        searchAndReplace(target, "ipsum", ["wholeWord"], "1");
+        cy.wrap(target).should(
+          "have.text",
+          "Lorem.  1 dolor.  Sit amet."
+        );
+      });
+    });
+
+    it("preserves line breaks between paragraphs", () => {
+      cy.visitMock({
+        targetContents: "Lorem ipsum.\n\nDolor sit.\n\nAmet.",
+      });
+
+      s.target().then(($element) => {
+        const target = $element.get(0);
+
+        searchAndReplace(target, "ipsum", ["wholeWord"], "1");
+        cy.wrap(target).should(
+          "have.text",
+          "Lorem 1.\n\nDolor sit.\n\nAmet."
+        );
+      });
+    });
   });
 
   describe("'case' and 'wholeWord' query patterns together", () => {
+    it("preserves whitespace when only part of a word matches", () => {
+      cy.visitMock({
+        targetContents: "Lorem.  Someone dolor.\n\nSit amet.",
+      });
+
+      s.target().then(($element) => {
+        const target = $element.get(0);
+
+        searchAndReplace(target, "one", ["wholeWord", "case"], "1");
+        cy.wrap(target).should(
+          "have.text",
+          "Lorem.  Someone dolor.\n\nSit amet."
+        );
+      });
+    });
+
     it("works for single words", () => {
       cy.visitMock({
         targetContents: "Lorem Ipsum dolor sIpsum ipsum",
