@@ -45,7 +45,7 @@ describe("replacement style", () => {
           .invoke("css", "font-weight")
           .then((color) => expect(color).to.eq("400"));
         s.replacedText()
-          .invoke("css", "text-decoration")
+          .invoke("css", "text-decoration-line")
           .then((color) => expect(color).to.eq("none"));
       });
     });
@@ -74,7 +74,7 @@ describe("replacement style", () => {
           .invoke("css", "font-weight")
           .then((color) => expect(color).to.eq("400"));
         s.replacedText()
-          .invoke("css", "text-decoration")
+          .invoke("css", "text-decoration-line")
           .then((color) => expect(color).to.eq("none"));
       });
     });
@@ -114,7 +114,7 @@ describe("replacement style", () => {
           .invoke("css", "font-weight")
           .then((color) => expect(color).to.eq("700"));
         s.replacedText()
-          .invoke("css", "text-decoration")
+          .invoke("css", "text-decoration-line")
           .then((color) => expect(color).to.eq("underline line-through"));
       });
     });
