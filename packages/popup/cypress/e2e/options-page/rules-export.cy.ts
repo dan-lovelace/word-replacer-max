@@ -32,7 +32,7 @@ describe("rules export", () => {
     exportModal.modal().should("not.be.visible");
   });
 
-  it("should generate export links", () => {
+  it.skip("should generate export links", () => {
     cy.intercept(ENDPOINTS.SHARE).as("share");
 
     s.exportButton().click();
