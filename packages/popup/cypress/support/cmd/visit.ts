@@ -2,6 +2,7 @@ import { merge } from "ts-deepmerge";
 
 import { STORAGE_MATCHER_PREFIX } from "@worm/shared/src/browser/matchers";
 import { POPUP_DEV_SERVER_PORT } from "@worm/testing/src/popup";
+import testBrowser from "@worm/testing/src/test-browser";
 
 import { generateMatchers } from "../generators/rules";
 import { selectors as s } from "../selectors";
@@ -34,7 +35,7 @@ Cypress.Commands.add(
       cy.window().then(async ($window) => {
         s.homePage().should("be.visible");
 
-        const browser = $window.TEST_BROWSER;
+        const browser = $window.TEST_BROWSER ?? testBrowser;
         const storageSync = browser.storage.sync;
 
         expect(storageSync).to.not.eq(undefined);
@@ -52,7 +53,7 @@ Cypress.Commands.add(
 
           const keysToDelete = syncStorage
             ? Object.keys(syncStorage).filter((key) =>
-                key.startsWith(STORAGE_MATCHER_PREFIX)
+                key.startsWith(STORAGE_MATCHER_PREFIX),
               )
             : [];
 
@@ -64,5 +65,5 @@ Cypress.Commands.add(
         await storageSync?.set(store.sync);
       });
     });
-  }
+  },
 );
