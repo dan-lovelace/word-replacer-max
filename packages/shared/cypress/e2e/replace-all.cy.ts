@@ -703,6 +703,40 @@ describe("replaceAll", () => {
       });
     });
 
+    it("preserves whitespace in multiple matching paragraphs", () => {
+      cy.visitMock({
+        targetContents:
+          "<p>Lorem.  Ipsum dolor.</p><p>Sit ipsum.\n\nAmet.</p><p>No match.  Here.</p>",
+      });
+
+      cy.document().then((document) => {
+        replaceAll(
+          [
+            {
+              active: true,
+              identifier: "ABCD-1234",
+              queries: ["ipsum"],
+              queryPatterns: ["wholeWord"],
+              replacement: "1",
+              useGlobalReplacementStyle: DEFAULT_USE_GLOBAL_REPLACEMENT_STYLE,
+            },
+          ],
+          undefined,
+          document
+        );
+
+        s.target().should(($element) => {
+          const paragraphs = Array.from($element.get(0).querySelectorAll("p"));
+
+          expect(paragraphs.map((p) => p.textContent)).to.deep.equal([
+            "Lorem.  1 dolor.",
+            "Sit 1.\n\nAmet.",
+            "No match.  Here.",
+          ]);
+        });
+      });
+    });
+
     it.skip("replaces text across adjacent text nodes for single-word queries", () => {
       cy.visitMock({
         bodyContents: `
